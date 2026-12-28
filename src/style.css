@@ -1,10 +1,12 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
 :root {
   --ink: #121d34;
   --muted: #526078;
   --blue: #2452db;
   --line: #dfe5ef;
   font:
-    14px/1.7 Pretendard,
+    14px/1.7 "Pretendard Variable", Pretendard,
     "Apple SD Gothic Neo",
     "Malgun Gothic",
     "Noto Sans CJK KR",
@@ -62,11 +64,13 @@ header {
   background: white;
 }
 header > a {
-  font: 700 19px Arial;
+  font-size: 19px;
+  font-weight: 700;
   letter-spacing: -1px;
 }
 em {
-  font: 700 16px monospace;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--blue);
   letter-spacing: -2px;
   margin-right: 5px;
@@ -102,9 +106,9 @@ main {
   margin: clamp(40px, 8vh, 92px) auto;
 }
 h1 {
-  font:
-    800 clamp(28px, 4vw, 40px)/1.2 Arial,
-    sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
   letter-spacing: -0.055em;
 }
 .lead,

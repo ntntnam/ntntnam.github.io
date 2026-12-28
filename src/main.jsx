@@ -34,17 +34,16 @@ function Profile() {
     <div className="resume">
       <div className="bio">
         <div>
-          <strong>개발자 이력서</strong>
-          <h1>ntntnam</h1>
+          <h1>이채영</h1>
           <p>웹 개발 · 컴퓨터 비전</p>
         </div>
         <div className="contact">
-          <a href="https://github.com/ntntnam">github.com/ntntnam ↗</a>
-          <a href="#/blog">기술 블로그 →</a>
+          <a href="https://github.com/ntntnam">github ↗</a>
+          <a href="#/blog">blog ↗</a>
         </div>
       </div>
       <section>
-        <h2>자기소개</h2>
+        <h2>About me</h2>
         <p>
           웹 개발과 컴퓨터 비전을 공부하며 카메라로 인식한 데이터를 웹
           서비스에서 활용하는 방법에 관심을 두고 있습니다. 직접 구현한 기능과
@@ -52,26 +51,26 @@ function Profile() {
         </p>
       </section>
       <section>
-        <h2>학력</h2>
+        <h2>Education</h2>
         <div>
           <h3>가톨릭대학교(성심) 컴퓨터정보공학부</h3>
           <p>2024.03 ~ 현재 · 재학 중</p>
         </div>
       </section>
       <section>
-        <h2>기술 스택</h2>
+        <h2>skills</h2>
         <dl>
           {[
-            ["언어", "Python, C, C++, Java, JavaScript"],
-            ["프론트엔드", "HTML5, CSS3, React, jQuery"],
-            ["백엔드", "FastAPI, Node.js, Express, PHP"],
-            ["데이터베이스", "Oracle, MySQL, MongoDB"],
+            ["Languages", "Python, C, C++, Java, JavaScript"],
+            ["Frontend", "HTML, CSS, React, jQuery"],
+            ["Backend", "FastAPI, Node.js, Express, PHP"],
+            ["DB", "Oracle, MySQL, MongoDB"],
             [
-              "AI · 데이터",
+              "AI & Data",
               "PyTorch, TensorFlow, scikit-learn, YOLO, OpenCV, NumPy, Pandas",
             ],
-            ["생성형 AI", "LangChain, Ollama, RAG"],
-            ["인프라 · 도구", "Linux, Azure, Git, GitHub"],
+            ["Generative AI", "LangChain, Ollama, RAG"],
+            ["Infra & tools", "Linux, Azure, Git, GitHub"],
           ].map(([label, value]) => (
             <React.Fragment key={label}>
               <dt>{label}</dt>
@@ -81,7 +80,7 @@ function Profile() {
         </dl>
       </section>
       <section>
-        <h2>프로젝트</h2>
+        <h2>project</h2>
         <div>
           <h3>01. NPU 기반 스마트 분리수거함</h3>
           <small>Python · YOLO · OpenCV · ZXing · DEEPX NPU · Oracle</small>
@@ -106,10 +105,10 @@ function Profile() {
         </div>
       </section>
       <section>
-        <h2>교육 및 활동</h2>
+        <h2>Experience</h2>
         <div>
           <h3>Soldesk · NPU 기반 엣지 컴퓨팅 온디바이스 AI 모델링 개발</h3>
-          <small>2026.08 ~ 2027.02 · 수료 예정</small>
+          <small>2026.08 ~ 2027.02</small>
           <p>
             React와 FastAPI를 활용한 웹 개발, 딥러닝 모델 양자화, DEEPX NPU
             실시간 영상 추론, LLM과 RAG를 활용한 서비스 구현을 실습하고
