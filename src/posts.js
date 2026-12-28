@@ -4,6 +4,7 @@ export const posts = [
     id: "barcode",
     title: "YOLO로 찾고 ZXing으로 읽는 바코드",
     date: "2026-12-03",
+    category: "Python",
     tag: "컴퓨터 비전",
     summary: "카메라 프레임에서 상품 코드까지, 두 단계로 나눈 인식 과정.",
     sections: [
