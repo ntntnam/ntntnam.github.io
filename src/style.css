@@ -157,7 +157,7 @@ article section {
 }
 article section p {
   white-space: pre-line;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.95;
   color: #334155;
 }
@@ -183,13 +183,12 @@ main {
 }
 .bio strong,
 .contact,
-b,
-.resume h2 {
+b {
   color: var(--blue);
 }
 .bio h1 {
   margin: 4px 0;
-  font-size: 38px;
+  font-size: 34px;
 }
 .contact {
   display: grid;
@@ -202,8 +201,6 @@ b,
   text-decoration: underline;
 }
 .resume section {
-  display: grid;
-  grid-template-columns: 21% 1fr;
   padding: 26px 0;
   line-height: 1.85;
   color: #364357;
@@ -215,8 +212,9 @@ b,
   padding-bottom: 0;
 }
 .resume h2 {
-  margin: 0;
-  font-size: 18px;
+  margin: 0 0 10px;
+  color: #60646b;
+  font-size: 16px;
 }
 dl {
   display: grid;
