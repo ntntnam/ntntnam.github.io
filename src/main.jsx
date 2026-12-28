@@ -58,7 +58,7 @@ function Profile() {
         </div>
       </section>
       <section>
-        <h2>skills</h2>
+        <h2>Skills</h2>
         <dl>
           {[
             ["Languages", "Python, C, C++, Java, JavaScript"],
@@ -80,7 +80,7 @@ function Profile() {
         </dl>
       </section>
       <section>
-        <h2>project</h2>
+        <h2>Project</h2>
         <div>
           <h3>01. NPU 기반 스마트 분리수거함</h3>
           <small>Python · YOLO · OpenCV · ZXing · DEEPX NPU · Oracle</small>
