@@ -114,7 +114,7 @@ function Profile() {
             실시간 영상 추론, LLM과 RAG를 활용한 서비스 구현을 실습하고
             있습니다.
           </p>
-          <h3>가톨릭대학교 정보보안 동아리 Cat-Security</h3>
+          <h3>가톨릭대학교 · 정보보안 동아리 Cat-Security</h3>
           <small>2024.04 ~ 2024.08</small>
           <p>
             C로 소켓 통신을 실습하고 PHP와 MySQL로 게시판을 개발했습니다. 웹
