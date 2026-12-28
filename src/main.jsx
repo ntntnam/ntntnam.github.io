@@ -46,40 +46,80 @@ function Profile() {
       <section>
         <h2>자기소개</h2>
         <p>
-          카메라로 상품을 인식하고 데이터베이스에서 상품 정보를 찾는 과정에
-          관심이 있습니다. 자동 분리수거함을 개발하면서 바코드 인식과 분리배출
-          마크 탐지를 실험하고, 개발 과정에서 배운 내용을 기술 블로그에 기록하고
-          있습니다.
+          웹 개발과 컴퓨터 비전을 공부하며 카메라로 인식한 데이터를 웹
+          서비스에서 활용하는 방법에 관심을 두고 있습니다. 직접 구현한 기능과
+          개발 중 해결한 문제를 기술 블로그에 기록합니다.
         </p>
+      </section>
+      <section>
+        <h2>학력</h2>
+        <div>
+          <h3>가톨릭대학교(성심) 컴퓨터정보공학부</h3>
+          <p>2024.03 ~ 현재 · 재학 중</p>
+        </div>
       </section>
       <section>
         <h2>기술 스택</h2>
         <dl>
-          <dt>언어</dt>
-          <dd>Python, C, Java, JavaScript</dd>
-          <dt>웹 개발</dt>
-          <dd>React, FastAPI, Node.js, Express</dd>
-          <dt>데이터베이스</dt>
-          <dd>Oracle, MongoDB</dd>
-          <dt>컴퓨터 비전</dt>
-          <dd>OpenCV, YOLO, ZXing</dd>
+          {[
+            ["언어", "Python, C, C++, Java, JavaScript"],
+            ["프론트엔드", "HTML5, CSS3, React, jQuery"],
+            ["백엔드", "FastAPI, Node.js, Express, PHP"],
+            ["데이터베이스", "Oracle, MySQL, MongoDB"],
+            [
+              "AI · 데이터",
+              "PyTorch, TensorFlow, scikit-learn, YOLO, OpenCV, NumPy, Pandas",
+            ],
+            ["생성형 AI", "LangChain, Ollama, RAG"],
+            ["인프라 · 도구", "Linux, Azure, Git, GitHub"],
+          ].map(([label, value]) => (
+            <React.Fragment key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </React.Fragment>
+          ))}
         </dl>
       </section>
       <section>
         <h2>프로젝트</h2>
         <div>
-          <h3>NPU 기반 자동 분리수거함</h3>
+          <h3>01. NPU 기반 스마트 분리수거함</h3>
+          <small>Python · YOLO · OpenCV · ZXing · DEEPX NPU · Oracle</small>
           <p>
-            YOLO로 바코드 위치를 찾고 원본 영상에서 해당 영역을 잘라 ZXing으로
-            상품 코드를 읽도록 구현했습니다. 분리배출 마크 탐지에는 원본
-            이미지와 확대 이미지를 학습에 활용해 재질별 인식 결과를
-            비교했습니다.
+            폐기물의 외관과 바코드, 분리배출 마크를 인식해 재질별로 분류하는 팀
+            프로젝트입니다. YOLO로 찾은 바코드를 원본 영상에서 잘라 ZXing으로
+            읽고, 상품 코드로 Oracle에서 상품 정보를 조회하도록 구현했습니다.
+            분리배출 마크 탐지 실험에서는 확대 이미지의 학습 포함 여부에 따라
+            재질별 인식 결과를 비교했습니다.
           </p>
-          <h3>개인 블로그 및 게시판</h3>
+          <h3>02. 개인 기술 블로그 및 웹 게시판</h3>
+          <small>React · JavaScript · FastAPI · Oracle · GitHub Pages</small>
           <p>
-            React와 FastAPI로 게시글 작성과 조회 기능을 구현했습니다. Oracle에
-            게시글과 이미지 파일명을 저장하고, 최신 글부터 10개씩 조회하도록
-            페이지를 나눴습니다.
+            React로 반응형 기술 블로그를 만들고 GitHub Pages에 배포했습니다.
+            카테고리 필터와 검색 기능을 구현하고 게시글을 10개씩 나눠
+            표시했습니다.
+          </p>
+          <p>
+            웹 게시판에서는 FastAPI로 REST API를 설계하고 Oracle과 연동해 회원
+            인증, 게시글 작성·조회, 이미지 업로드 기능을 구현했습니다.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>교육 및 활동</h2>
+        <div>
+          <h3>Soldesk · NPU 기반 엣지 컴퓨팅 온디바이스 AI 모델링 개발</h3>
+          <small>2026.08 ~ 2027.02 · 수료 예정</small>
+          <p>
+            React와 FastAPI를 활용한 웹 개발, 딥러닝 모델 양자화, DEEPX NPU
+            실시간 영상 추론, LLM과 RAG를 활용한 서비스 구현을 실습하고
+            있습니다.
+          </p>
+          <h3>가톨릭대학교 정보보안 동아리 Cat-Security</h3>
+          <small>2024.04 ~ 2024.08</small>
+          <p>
+            C로 소켓 통신을 실습하고 PHP와 MySQL로 게시판을 개발했습니다. 웹
+            취약점과 방어 기법, 시스템 보안과 리버스 엔지니어링을 학습했습니다.
           </p>
         </div>
       </section>
