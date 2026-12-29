@@ -367,3 +367,22 @@ td:nth-child(3) {
     background: white;
   }
 }
+
+.markdown > * { margin: 0 0 1.1em; }
+.markdown h2, .markdown h3 { margin: 1.6em 0 .65em; }
+.markdown img { max-width: 100%; }
+.markdown blockquote { border-left: 3px solid #afbed6; padding-left: 1em; }
+.markdown :not(pre) > code {
+  background: #edf1f7; color: #864063; border-radius: 4px; padding: 2px 5px;
+}
+.snippet { background: #0d1117; color: #ccd7e5; border-radius: 9px; overflow: hidden; }
+.snippet > div {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1c2533; padding: 6px 14px; font: 13px monospace;
+}
+.snippet button { background: transparent; border-color: #56637a; padding: 4px 10px; font-size: 12px; }
+.snippet button:hover { color: white; background: #364357; }
+.snippet pre { margin: 0; overflow-x: auto; }
+.snippet code.hljs { font: 13px/1.75 Consolas, monospace; letter-spacing: normal; tab-size: 4; }
+.markdown table { display: block; overflow: auto; table-layout: auto; }
+.markdown table :is(th,td) { display: table-cell; width: auto; text-align: left; font-size: 14px; padding: 8px 12px; }

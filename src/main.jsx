@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { posts } from "./posts";
 import "./style.css";
 
+const MarkdownBody = React.lazy(() => import("./MarkdownBody"));
+
 function Article({ post }) {
   if (!post)
     return (
@@ -15,16 +17,13 @@ function Article({ post }) {
     <article>
       <a href="#/blog">← 글 목록</a>
       <p className="meta">
-        {post.category} · {post.tag} · {post.date}
+        {[post.category, post.tag, post.date].filter(Boolean).join(" · ")}
       </p>
       <h1>{post.title}</h1>
-      <p className="lead">{post.summary}</p>
-      {post.sections.map(([heading, body]) => (
-        <section key={heading}>
-          <h2>{heading}</h2>
-          <p>{body}</p>
-        </section>
-      ))}
+      {post.summary && <p className="lead">{post.summary}</p>}
+      <React.Suspense fallback={<p>글을 불러오는 중입니다.</p>}>
+        <MarkdownBody key={post.id} body={post.body} />
+      </React.Suspense>
     </article>
   );
 }
@@ -38,12 +37,12 @@ function Profile() {
           <p>웹 개발 · 컴퓨터 비전</p>
         </div>
         <div className="contact">
-          <a href="https://github.com/ntntnam">github ↗</a>
-          <a href="#/blog">blog ↗</a>
+          <a href="https://github.com/ntntnam">github.com/ntntnam ↗</a>
+          <a href="#/blog">블로그 →</a>
         </div>
       </div>
       <section>
-        <h2>About me</h2>
+        <h2>About Me</h2>
         <p>
           웹 개발과 컴퓨터 비전을 공부하며 카메라로 인식한 데이터를 웹
           서비스에서 활용하는 방법에 관심을 두고 있습니다. 직접 구현한 기능과
@@ -58,19 +57,19 @@ function Profile() {
         </div>
       </section>
       <section>
-        <h2>Skills</h2>
+        <h2>Tech Stack</h2>
         <dl>
           {[
             ["Languages", "Python, C, C++, Java, JavaScript"],
-            ["Frontend", "HTML, CSS, React, jQuery"],
+            ["Frontend", "HTML5, CSS3, React, jQuery"],
             ["Backend", "FastAPI, Node.js, Express, PHP"],
-            ["DB", "Oracle, MySQL, MongoDB"],
+            ["Databases", "Oracle, MySQL, MongoDB"],
             [
               "AI & Data",
               "PyTorch, TensorFlow, scikit-learn, YOLO, OpenCV, NumPy, Pandas",
             ],
             ["Generative AI", "LangChain, Ollama, RAG"],
-            ["Infra & tools", "Linux, Azure, Git, GitHub"],
+            ["Infrastructure & Tools", "Linux, Azure, Git, GitHub"],
           ].map(([label, value]) => (
             <React.Fragment key={label}>
               <dt>{label}</dt>
@@ -80,7 +79,7 @@ function Profile() {
         </dl>
       </section>
       <section>
-        <h2>Project</h2>
+        <h2>Projects</h2>
         <div>
           <h3>01. NPU 기반 스마트 분리수거함</h3>
           <small>Python · YOLO · OpenCV · ZXing · DEEPX NPU · Oracle</small>
@@ -105,16 +104,16 @@ function Profile() {
         </div>
       </section>
       <section>
-        <h2>Experience</h2>
+        <h2>Training &amp; Activities</h2>
         <div>
           <h3>Soldesk · NPU 기반 엣지 컴퓨팅 온디바이스 AI 모델링 개발</h3>
-          <small>2026.08 ~ 2027.02</small>
+          <small>2026.08 ~ 2027.02 · 수료 예정</small>
           <p>
             React와 FastAPI를 활용한 웹 개발, 딥러닝 모델 양자화, DEEPX NPU
             실시간 영상 추론, LLM과 RAG를 활용한 서비스 구현을 실습하고
             있습니다.
           </p>
-          <h3>가톨릭대학교 · 정보보안 동아리 Cat-Security</h3>
+          <h3>가톨릭대학교 정보보안 동아리 Cat-Security</h3>
           <small>2024.04 ~ 2024.08</small>
           <p>
             C로 소켓 통신을 실습하고 PHP와 MySQL로 게시판을 개발했습니다. 웹
@@ -152,7 +151,7 @@ function App() {
         ? (post?.title ?? "글을 찾을 수 없어요") + " | "
         : home
           ? "이력서 | "
-          : "기술 블로그 | ") + "ntntnam의 개발 노트";
+          : "기술 블로그 | ") + "ntntnam";
   }, [detail, post]);
 
   const tags = [
@@ -169,7 +168,7 @@ function App() {
   const filtered = ordered.filter(
     (p) =>
       (tag === "전체" || (p.category || "기타") === tag) &&
-      [p.title, p.summary, p.tag, p.category]
+      [p.title, p.summary, p.tag, p.category, p.body]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -202,7 +201,7 @@ function App() {
           </button>
           <nav id="pages" hidden={!open} onClick={() => setOpen(false)}>
             <a href="#/">이력서</a>
-            <a href="#/blog">기술 블로그</a>
+            <a href="#/blog">블로그</a>
           </nav>
         </div>
       </header>
@@ -213,7 +212,7 @@ function App() {
           <Article post={post} />
         ) : (
           <>
-            <h1>기술 블로그</h1>
+            <h1>블로그</h1>
             <div className="tools">
               <span>
                 총 <b>{filtered.length}</b>건
