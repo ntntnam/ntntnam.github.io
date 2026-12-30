@@ -107,7 +107,7 @@ function Profile() {
         <h2>Training &amp; Activities</h2>
         <div>
           <h3>Soldesk · NPU 기반 엣지 컴퓨팅 온디바이스 AI 모델링 개발</h3>
-          <small>2026.08 ~ 2027.02 · 수료 예정</small>
+          <small>2026.08 ~ 2027.02</small>
           <p>
             React와 FastAPI를 활용한 웹 개발, 딥러닝 모델 양자화, DEEPX NPU
             실시간 영상 추론, LLM과 RAG를 활용한 서비스 구현을 실습하고
