@@ -4,23 +4,21 @@ date: "2026-12-30"
 category: "Python"
 tag: "language"
 ---
-```python
-# 반복문 : 원하는 만큼 반복할 수 있다.
-# for : 횟수 반복
-# while : 조건이 맞는 동안 반복
-# continue : 해당 반복 회차만 건너뛰고 다음 반복을 진행함
-# break : 반복문 종료
-# else : 반복문이 정상적으로 끝나면 마지막에 한번 실행 (break로 반복문 중단한 경우 실행 안됨)
-```
 
-```python
-'''
+반복문 : 원하는 만큼 반복할 수 있다.
+for : 횟수 반복
+while : 조건이 맞는 동안 반복
+continue : 해당 반복 회차만 건너뛰고 다음 반복을 진행함
+break : 반복문 종료
+else : 반복문이 정상적으로 끝나면 마지막에 한번 실행 (break로 반복문 중단한 경우 실행 안됨)
+
+
 for 변수 in sequence(순서열-리스트, str, range()):
     반복할 문장
     반복하는 문장이 끝나면 in절로 가서 다음 요소를 꺼내 변수에 저장, 수행문 실행
     더이상 꺼내올 요소가 없으면 반복 끝
-'''
 
+```python
 for i in 'hello':
     print(i)
 print('for1 종료')
